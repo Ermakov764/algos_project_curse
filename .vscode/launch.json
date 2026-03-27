@@ -1,0 +1,70 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AdTech billing (defaults: impressions + clicks)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/adtech-billing",
+      "cwd": "${workspaceFolder}",
+      "args": []
+    },
+    {
+      "name": "AdTech billing (tiny testdata)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/adtech-billing",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "-impressions=testdata/fixtures/tiny_impressions.csv",
+        "-clicks=testdata/fixtures/tiny_clicks.csv",
+        "-out=billing_tiny.csv"
+      ]
+    },
+    {
+      "name": "Stage 2: match (defaults auto,sports)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/adtech-targeting",
+      "cwd": "${workspaceFolder}",
+      "args": ["match"]
+    },
+    {
+      "name": "Stage 2: match -tags=auto",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/adtech-targeting",
+      "cwd": "${workspaceFolder}",
+      "args": ["match", "-tags=auto"]
+    },
+    {
+      "name": "Stage 2: log-click (defaults → clicks.wal)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/adtech-targeting",
+      "cwd": "${workspaceFolder}",
+      "args": ["log-click"]
+    },
+    {
+      "name": "Stage 2: log-click (custom fields)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/adtech-targeting",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "log-click",
+        "-wal=${workspaceFolder}/clicks.wal",
+        "-ad_id=demo",
+        "-user_id=u1",
+        "-timestamp_ms=1700000000000",
+        "-ip=192.0.2.1"
+      ]
+    }
+  ]
+}

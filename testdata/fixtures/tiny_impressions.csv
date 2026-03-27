@@ -1,0 +1,4 @@
+ad_id,user_id,timestamp_ms,ip
+ad1,user1,100,1.1.1.1
+ad1,user1,200,1.1.1.2
+ad2,user2,300,3.3.3.3

@@ -1,0 +1,7 @@
+# Local build artifacts
+/adtech-billing
+/adtech-targeting
+*.wal
+
+# IDE / agent workspace (не для git)
+.cursor/
